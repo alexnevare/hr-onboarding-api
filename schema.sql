@@ -24,3 +24,21 @@ CREATE TABLE employment_periods (
   UNIQUE (employee_id, hire_date),
   CHECK (termination_date IS NULL OR termination_date >= hire_date)
 );
+
+CREATE TABLE document_types (
+  document_type_id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  is_required BOOLEAN NOT NULL
+);
+
+CREATE TABLE employee_documents (
+  document_id INT AUTO_INCREMENT PRIMARY KEY,
+  employee_id INT NOT NULL,
+  document_type_id INT NOT NULL,
+  status ENUM('Pending', 'Signed', 'Declined') NOT NULL DEFAULT 'Pending',
+  due_date DATE NOT NULL,
+  signed_date DATE NULL,
+  expiration_date DATE NULL,
+  FOREIGN KEY (employee_id) REFERENCES employees(employee_id),
+  FOREIGN KEY (document_type_id) REFERENCES document_types(document_type_id)
+);
