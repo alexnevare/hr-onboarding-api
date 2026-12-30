@@ -5,7 +5,7 @@ import mysql.connector
 from faker import Faker
 
 DEPARTMENTS = ["Operations", "Dispatch", "Maintenance", "HR", "Finance"]
-EMPLOYEE_COUNT = 5
+EMPLOYEE_COUNT = 200
 
 fake = Faker("en_US")
 Faker.seed(42)
