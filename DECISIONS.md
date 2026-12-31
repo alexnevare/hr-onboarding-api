@@ -17,3 +17,9 @@
 **Also considered:** writing my own lists of names.
 **Why:** more variety, and the same people every time, so I can check my reports.
 **Trade-off:** one more package to install.
+
+## 4. Onboarding documents and deadlines
+**Chose:** documents are due within 7 days of hire, and a payment choice form is required.
+**Also considered:** an optional direct deposit form.
+**Why:** HR needs to know how to pay everyone, but employees choose how. If they don't choose in time, they get a paper check.
+**Trade-off:** HR has to follow up with anyone who misses the deadline.

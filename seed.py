@@ -8,6 +8,14 @@ DEPARTMENTS = ["Operations", "Dispatch", "Maintenance", "HR", "Finance"]
 EMPLOYEE_COUNT = 200
 LEAVER_COUNT = 30
 REHIRE_COUNT = 5
+DAYS_TO_SIGN = 7
+DOCUMENTS = [
+    ("Pay notice", True),
+    ("Handbook acknowledgment", True),
+    ("W-4 tax form", True),
+    ("Payment choice form", True),
+    ("Meal period waiver", False),
+]
 
 fake = Faker("en_US")
 Faker.seed(42)
@@ -61,6 +69,38 @@ for employee_id, last_day in leavers[:REHIRE_COUNT]:
         (employee_id, return_date),
     )
 
+# Add the list of document types
+document_types = []
+for name, is_required in DOCUMENTS:
+    cursor.execute(
+        "INSERT INTO document_types (name, is_required) VALUES (%s, %s)",
+        (name, is_required),
+    )
+    document_types.append((cursor.lastrowid, is_required))
+
+# Give every employee one of each document
+for employee_id, hire_date in people:
+    due_date = hire_date + timedelta(days=DAYS_TO_SIGN)
+    for document_type_id, is_required in document_types:
+        chance = fake.random_int(1, 100)
+        if is_required and chance <= 3:
+            status = "Pending"
+        elif not is_required and chance <= 30:
+            status = "Declined"
+        else:
+            status = "Signed"
+
+        signed_date = None
+        if status == "Signed":
+            signed_date = fake.date_between(hire_date, due_date)
+
+        cursor.execute(
+            "INSERT INTO employee_documents "
+            "(employee_id, document_type_id, status, due_date, signed_date) "
+            "VALUES (%s, %s, %s, %s, %s)",
+            (employee_id, document_type_id, status, due_date, signed_date),
+        )
+
 connection.commit()
 connection.close()
-print("Added", EMPLOYEE_COUNT, "employees,", LEAVER_COUNT, "who left and", REHIRE_COUNT, "who came back")
+print("Added", EMPLOYEE_COUNT, "employees and", EMPLOYEE_COUNT * len(DOCUMENTS), "documents")
