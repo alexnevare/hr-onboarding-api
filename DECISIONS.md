@@ -23,3 +23,15 @@
 **Also considered:** an optional direct deposit form.
 **Why:** HR needs to know how to pay everyone, but employees choose how. If they don't choose in time, they get a paper check.
 **Trade-off:** HR has to follow up with anyone who misses the deadline.
+
+## 5. Does the last day count?
+**Chose:** yes, someone is employed on their last day.
+**Also considered:** ending employment the day before.
+**Why:** they worked that day and have to be paid for it. Every report uses the same rule.
+**Trade-off:** another system may use a different rule, so the numbers may not match exactly.
+
+## 6. How to calculate turnover
+**Chose:** people who left divided by the average headcount.
+**Also considered:** dividing by the starting headcount.
+**Why:** the size of the company changes during the year, and I wanted a fair number.
+**Trade-off:** it takes one more step to explain.
